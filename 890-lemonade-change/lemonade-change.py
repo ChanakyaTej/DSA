@@ -3,8 +3,6 @@ class Solution:
         five_dollars=0
         ten_dollars=0
         twenty_dollars=0
-        total=five_dollars+ten_dollars
-        balance=0
         for i in range(len(bills)):
             if bills[i]==5:
                     five_dollars=five_dollars+1

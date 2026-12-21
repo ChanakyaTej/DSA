@@ -14,4 +14,4 @@ class Solution:
                 high=mid-1
             elif sq<x:
                 low=mid+1
-        return low+(high-low)
+        return low+(high-low)//2

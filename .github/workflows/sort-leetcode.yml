@@ -1,0 +1,38 @@
+name: Sort LeetCode solutions
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sort-leetcode
+
+jobs:
+  sort:
+    runs-on: ubuntu-latest
+    steps:
+      # LeetCommit pushes the solution and the notes as two commits.
+      - name: Wait for LeetCommit to finish
+        run: sleep 20
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Sort and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 .github/scripts/sort_leetcode.py
+            git add -A
+            if git diff --cached --quiet; then echo "Nothing to sort"; exit 0; fi
+            git commit -m "Sort binary search solutions by difficulty"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
